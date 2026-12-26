@@ -110,55 +110,8 @@ AICTEPROJECT/
 ```
 
 ---
-
-## IBM Cloud Lite Services Setup
-
-### 1. Watson Machine Learning (Free tier)
-1. Log in to [IBM Cloud](https://cloud.ibm.com).
-2. Create a **Watson Machine Learning** service (Lite plan).
-3. Create a **Deployment Space** (Manage → Deployment Spaces → New).
-4. Go to **Manage → Access (IAM)** → Create API key.
-5. Copy the **API Key**, **Instance ID**, and **Space ID** into `.env`.
-
-### 2. Cloud Object Storage (Free tier)
-1. Create a **Cloud Object Storage** instance (Lite plan).
-2. Create a bucket named `predictive-maintenance-bucket` (US South region).
-3. Go to **Service credentials** → New credential → include HMAC.
-4. Copy **apikey** and **resource_instance_id** into `.env`.
-
 ---
 
-## Quick Start
-
-```bash
-# 1. Clone / download the project
-cd AICTEPROJECT
-
-# 2. Create virtual environment
-python -m venv venv
-venv\Scripts\activate          # Windows
-# source venv/bin/activate     # Linux/macOS
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Configure IBM Cloud credentials
-copy env.example .env          # Windows
-# cp env.example .env          # Linux/macOS
-# Edit .env and fill in your IBM Cloud API keys
-
-# 5. (Optional) Place Kaggle dataset
-# Download from https://www.kaggle.com/datasets/shivamb/machine-predictive-maintenance-classification
-# Place CSV at:  data/predictive_maintenance.csv
-
-# 6. Run the full pipeline
-python main.py
-
-# 7. Local-only run (skip IBM Cloud steps)
-python main.py --skip-ibm
-
-# 8. Score demo samples with a saved model
-python main.py --predict-only
 ```
 
 ---
